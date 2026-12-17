@@ -400,6 +400,10 @@ const I18N = {
       // Photo: real headshot from Ofir (LinkedIn photo), cropped 440x440 to match the
       // Dekel/Ilya treatment. Source: campaign/assets/adi-lev-source.png.
       { q: "הסדנה של אופיר נתנה לי בסיס מצוין להתחיל לעבוד נכון עם AI Agents ולהכניס אותם לתהליכי העבודה שלי. אופיר העביר את התוכן בצורה מקצועית, מעמיקה ובגובה העיניים, משלב ההבנה הבסיסית ועד להתנסות פרקטית ועבודה אמיתית עם סוכנים. יצאתי עם בסיס של agents שאני יכולה כבר להתחיל לעבוד איתם ולשפר אותם, ובעיקר עם ההבנה שפשוט צריך להתחיל ולתרגם את הידע לעבודה מעשית. ממליצה בחום למעצבי ומנהלי מוצר שרוצים להתחיל להשתמש ב-AI בצורה פרקטית ולשלב אותו בעבודה היומיומית שלהם.", n: "עדי לב", m: "Product Designer at Onit Security", img: "testimonial-adi", li: "https://www.linkedin.com/in/adi-lev/" },
+      // Lior Nacht, one-on-one session Dec 2026. Sent to Ofir via WhatsApp 2026-12-17; lightly edited at
+      // Ofir's request (personal "Ofir, thanks! I got from you" -> third person, grammar only, + "ממליצה בחום").
+      // Role + photo + LinkedIn TODO (Ofir to send); component renders the default avatar meanwhile.
+      { q: "קיבלתי מאופיר הדרכה מקיפה, המשלבת חשיבה אסטרטגית עם כלים ופתרונות מעשיים, עד ליצירת תהליכי עבודה יעילים ואפקטיביים. הסדנה מועברת בצורה מקצועית, ברורה ואישית, ומתאימה החל מהבנת עקרונות הבסיס ועד להתנסות מעשית שניתן ליישם בעבודה היומיומית. החיבור בין הידע לפרקטיקה הופך את ההדרכה לממוקדת ובעלת ערך אמיתי. ממליצה בחום.", n: "ליאור נכט", m: "" },
     ],
 
     // "יום בחייו של בוגר Product Lab" — copy v5 (Copywriter, 2026-08-21).
