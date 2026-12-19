@@ -544,11 +544,12 @@ const I18N = {
     privacy_intro: "בקצרה: אנחנו אוספים כמה שפחות, ולעולם לא מוכרים את המידע שלכם. הנה התמונה המלאה.",
     privacy_items: [
       { t: "מה אנחנו אוספים", b: "הכניסה לאזור התלמידים לא אוספת ממכם שום מידע אישי. אם נבקש מכם אימייל, בהרשמה או בשאלון קצר, תדעו בדיוק מתי אתם מוסרים אותו." },
+      { t: "הקלטת ביקורים", b: "כדי לשפר את האתר, אנחנו מקליטים איך מבקרים משתמשים בו (מעבר בין עמודים, גלילה ולחיצות) באמצעות Watch My Users. מה שמקלידים בטפסים מוסתר ולא נשמר, וההקלטות נמחקות אחרי 7 ימים." },
       { t: "למה אנחנו משתמשים בו", b: "כל פרט שתמסרו משמש רק כדי להריץ את הסדנה: ליצור אתכם קשר לגבי המפגש, לשלוח חומרים, ולעקוב אחרי מה שצריך. זהו." },
       { t: "מה אנחנו לא עושים", b: "אנחנו לא מוכרים את המידע שלכם, ולא משתפים אותו עם אף אחד מחוץ לסדנה." },
       { t: "יצירת קשר", b: "שאלה לגבי המידע שלכם? כתבו לי בוואטסאפ ואענה." },
     ],
-    privacy_updated: "עודכן לאחרונה: 5 באוגוסט 2026",
+    privacy_updated: "עודכן לאחרונה: 19 בדצמבר 2026",
 
     // ---- Legal: Terms (terms_*) — copy Copywriter 2026-08-05
     terms_title: "תנאי שימוש",
@@ -854,11 +855,12 @@ const I18N = {
     privacy_intro: "Short version: we collect as little as possible, and we never sell your data. Here's the full picture.",
     privacy_items: [
       { t: "What we collect", b: "Signing in to the student area collects no personal information from you. If we ever ask for your email, whether to sign up or in a short survey, you'll know exactly when you're giving it." },
+      { t: "Visit recordings", b: "To improve the site, we record how visitors use it (moving between pages, scrolling and taps) with Watch My Users. What you type into forms is hidden and never saved, and recordings are deleted after 7 days." },
       { t: "How we use it", b: "Anything you share is used only to run the workshop: to reach you about your session, send materials, and follow up. That's it." },
       { t: "What we don't do", b: "We never sell your information, and we never share it with anyone outside the workshop." },
       { t: "Contact", b: "Questions about your data? Message me on WhatsApp and I'll answer." },
     ],
-    privacy_updated: "Last updated: 5 August 2026",
+    privacy_updated: "Last updated: 19 December 2026",
 
     // ---- Legal: Terms (terms_*) — copy Copywriter 2026-08-05
     terms_title: "Terms of Use",
