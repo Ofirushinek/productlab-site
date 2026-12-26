@@ -42,6 +42,9 @@ const PRODUCT_NAME = CFG.PRODUCT_NAME || "Build with Claude";
    result. Markup + copy stay in place so turning it back on is one line. */
 const SHOW_SESSIONS = false;
 
+/* The database is paused (config.js). Nothing calls it; what needs it is hidden. */
+const BACKEND_PAUSED = !!(window.PL_CONFIG && window.PL_CONFIG.BACKEND_PAUSED);
+
 const checkoutCta = (label, cls = "btn btn--accent") =>
   `<button class="${cls}" type="button" data-register-open>${label}</button>`;
 
@@ -94,7 +97,7 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 // strict CSP, ad blocker) the public page must still render. Every auth/rpc
 // call already sits in a try/catch and falls back to signed-out; this stub
 // just makes those calls reject instead of throwing at parse time.
-const sb = (window.supabase && typeof window.supabase.createClient === "function")
+const sb = (!BACKEND_PAUSED && window.supabase && typeof window.supabase.createClient === "function")
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : (() => {
       const rej = () => Promise.reject(new Error("supabase-js not loaded"));
@@ -435,6 +438,12 @@ const I18N = {
     final_title: "בואו נבנה ביחד",
     final_sub: "מפגש אחד, קבוצה קטנה, וצוות משלכם שבונה איתכם את האתר הראשון שלכם עד שהוא באוויר, ונשאר שלכם גם אחרי. הצעד הראשון הוא שיחה איתי.",
 
+    // Database paused (BACKEND_PAUSED). Copywriter, COPY-PASS-2026-12-26 B1-B3.
+    pause_wa_text: "היי, אשמח להירשם למחזור הבא של Product Lab.",
+    pause_final_cta: "הרשמה בוואטסאפ",
+    pause_title: "אזור התלמידים סגור כרגע",
+    pause_body: "יש לכם קישור ישיר להורדת הערכה? הוא עדיין עובד. אם לא, או שחסר לכם משהו אחר, כתבו לי בוואטסאפ ואשלח.",
+
     // Student area - real Google sign-in (Supabase). PLACEHOLDER HE copy 2026-08-11,
     // Copywriter to refine. The old access-code strings were retired with the gate.
     login_eyebrow: "אזור התלמידים",
@@ -753,6 +762,12 @@ const I18N = {
     final_title: "Let's build together",
     final_sub: "One session, a small group, and your own site live by the end. From there, the next thing you wanted to build no longer looks so far away.",
 
+    // Database paused (BACKEND_PAUSED). Copywriter, COPY-PASS-2026-12-26 B1-B3.
+    pause_wa_text: "Hi, I'd like to save a seat in the next Product Lab workshop.",
+    pause_final_cta: "Save a seat on WhatsApp",
+    pause_title: "The student area is closed for now",
+    pause_body: "If you have a direct download link for the kit, it still works. If not, or you need anything else, message me on WhatsApp and I'll send it.",
+
     // Student area - real Google sign-in (Supabase). PLACEHOLDER EN copy 2026-08-11,
     // Copywriter to refine. The old access-code strings were retired with the gate.
     login_eyebrow: "Student area",
@@ -894,17 +909,20 @@ const ctaRow = (t) => `
     <a class="btn btn--wa-solid" href="${WA_URL}" target="_blank" rel="noopener">${I.wa} ${t.cta_wa}</a>
   </div>`;
 
-const ctaBand = (t, title, sub, opts = {}) => `
+const ctaBand = (t, title, sub, opts = {}) => {
+  const paused = BACKEND_PAUSED && opts.section === "final_cta";
+  return `
   <section class="section"${opts.section ? ` data-ga-section="${opts.section}"` : ""}><div class="wrap">
     <div class="ctaband reveal">
       <h2>${title}</h2>
       <p>${sub}</p>
       <div class="cta-row">
-        ${opts.checkout ? checkoutCta(t.hero_cta) : ""}
-        <a class="btn btn--wa-solid" href="${WA_URL}" target="_blank" rel="noopener">${I.wa} ${t.cta_wa}</a>
+        ${opts.checkout ? checkoutCta(paused ? t.pause_final_cta : t.hero_cta) : ""}
+        ${paused ? "" : `<a class="btn btn--wa-solid" href="${WA_URL}" target="_blank" rel="noopener">${I.wa} ${t.cta_wa}</a>`}
       </div>
     </div>
   </div></section>`;
+};
 
 /* ---- Shared chrome (nav + student modal + footer), used on every page ----- */
 // NAV — logo hidden for now (decide later); wordmark text + WhatsApp only.
@@ -956,7 +974,7 @@ const navHeader = (t, lang, opts = {}) => {
   // the student zone (the account-menu avatar on #/prep). The button here is
   // always "Student entrance": a signed-in user gets a link into the zone, a
   // signed-out user opens the sign-in modal.
-  const studentBtn = AUTH.tier
+  const studentBtn = BACKEND_PAUSED ? "" : AUTH.tier
     ? `<a class="btn btn--ghost btn--sm nav__student" href="#/prep" aria-label="${t.nav_student}"><span class="btn__label">${t.nav_student}</span></a>`
     : `<button class="btn btn--ghost btn--sm nav__student" type="button" data-student-open aria-label="${t.nav_student}"><span class="btn__label">${t.nav_student}</span></button>`;
   return `
@@ -1035,6 +1053,7 @@ const studentModal = (t) => `
     </div>
   </div>
   ${noticeModal("denied", t.denied_title, t.denied_body, t)}
+  ${BACKEND_PAUSED ? noticeModal("paused", t.pause_title, t.pause_body, t) : ""}
   ${registerModal(t)}`;
 
 // Register-your-interest FORM modal. Reuses .modal/.modal__card (the sign-in
@@ -3898,6 +3917,7 @@ function afterRender() {
 function currentRoute() {
   // Strip any query suffix (e.g. #/prep?lang=en) before matching the route.
   const h = (location.hash || "").replace(/^#\/?/, "").split("?")[0];
+  if (BACKEND_PAUSED && (h === "prep" || h === "kit" || h === "fleet")) return "home";
   if (h === "prep") return "prep";
   if (h === "kit") return "kit";
   if (h === "fleet") return "fleet";
@@ -3998,8 +4018,11 @@ function wireNotices() {
     n.hidden = false;
     document.body.classList.add("modal-open");
   };
+  // #/prep and #/kit show the home page while paused; say why.
+  const closedPage = () => BACKEND_PAUSED && /^#\/?(prep|kit)(\?|$)/.test(location.hash);
   const closeAll = () => {
     deniedNotice = false;               // user dismissed it → don't reopen on re-render
+    if (closedPage()) history.replaceState(null, "", location.pathname + location.search);
     notices.forEach((n) => (n.hidden = true));
     document.body.classList.remove("modal-open");
   };
@@ -4011,6 +4034,7 @@ function wireNotices() {
   // Auto-open the "not registered" note after a denied sign-in; kept open across
   // the sign-out-triggered re-render until the user closes it.
   if (deniedNotice) openNotice("denied");
+  if (closedPage()) openNotice("paused");
 }
 
 /* ---- Register-your-interest form ----------------------------------------- */
@@ -4038,6 +4062,12 @@ function wireRegister() {
   // "Register" in the sign-in modal → close it, open the form.
   document.querySelectorAll("[data-register-open]").forEach((b) =>
     b.addEventListener("click", () => {
+      // No form to write to: the same button starts a WhatsApp chat instead, with the first line typed.
+      if (BACKEND_PAUSED) {
+        const t = I18N[document.documentElement.lang] || I18N.he;
+        location.href = WA_URL + "?text=" + encodeURIComponent(t.pause_wa_text);
+        return;
+      }
       const sm = document.querySelector("[data-student-modal]");
       if (sm) sm.hidden = true;
       open();

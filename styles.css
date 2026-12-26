@@ -1652,6 +1652,8 @@ body.modal-open { overflow: hidden; }
   display: grid; grid-template-rows: minmax(1.25rem, 1fr) auto minmax(1.25rem, 1fr);
   justify-items: center; padding-inline: 1.25rem; }
 .modal[hidden] { display: none; }
+/* The notice card is not a .modal__card, so it has to be put in the middle row too. */
+.modal > .moment-card { grid-row: 2; }
 .modal__overlay { position: fixed; inset: 0; background: var(--pl-scrim); backdrop-filter: blur(2px); }
 .modal__card { grid-row: 2; position: relative; z-index: 1; width: 100%; max-width: 27rem; text-align: center;
   background: var(--pl-surface); border: 1px solid var(--pl-border); border-radius: var(--radius-xl);
