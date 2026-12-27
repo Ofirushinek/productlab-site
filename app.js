@@ -1020,7 +1020,7 @@ const noticeModal = (key, title, body, t) => `
 // filled in at open time (wireRemoveConfirm) into the empty <strong>, never
 // baked into this static template. Admin-only, so only rendered when isAdmin.
 const confirmRemoveModal = (t) => `
-  <div class="modal" data-remove-modal hidden>
+  <div class="modal" data-remove-modal data-wmu-block hidden>
     <div class="modal__overlay" data-remove-cancel></div>
     <div class="modal__card" role="dialog" aria-modal="true" aria-label="${t.roster_remove_title}">
       <button class="modal__close" type="button" data-remove-cancel aria-label="${t.modal_close}" data-tooltip="${t.modal_close}">${I.x}</button>
@@ -2020,7 +2020,7 @@ function renderPrep(lang) {
   // signed in. The table is filled async by renderRoster() from admin_roster();
   // RLS is the real gate (non-admins get zero rows even if they force this open).
   const studentsPanel = `
-    <section class="section" data-roster-section><div class="wrap roster-wrap">
+    <section class="section" data-roster-section data-wmu-block><div class="wrap roster-wrap">
       <div class="reveal">
         <span class="eyebrow">${t.roster_kicker}</span>
         <h2 class="section-title">${t.admin_roster_title}</h2>
